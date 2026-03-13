@@ -1,0 +1,50 @@
+table silver_bridge_person_card
+	lineageTag: 32a56377-789b-4663-ab59-f24f00c3f831
+	sourceLineageTag: [dbo].[silver_bridge_person_card]
+
+	column person_id
+		dataType: string
+		lineageTag: 1fce4f8a-7f05-431f-bda8-1b9966971d09
+		sourceLineageTag: person_id
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0172a0ad-b555-4fff-8813-66a3c1445ac9
+		sourceLineageTag: card_id
+		summarizeBy: sum
+		sourceColumn: card_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a5444a76-a4f0-44fe-a92a-91c72d5285d9
+		sourceLineageTag: first_seen_at
+		summarizeBy: none
+		sourceColumn: first_seen_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_seen_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d1110f1-aa4a-4b5f-8c32-242264c94282
+		sourceLineageTag: last_seen_at
+		summarizeBy: none
+		sourceColumn: last_seen_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_bridge_person_card = entity
+		mode: directLake
+		source
+			entityName: silver_bridge_person_card
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

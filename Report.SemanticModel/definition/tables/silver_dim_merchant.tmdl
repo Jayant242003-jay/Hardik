@@ -1,0 +1,58 @@
+table silver_dim_merchant
+	lineageTag: 2061a72d-3c55-461a-91b9-3946709aa55f
+	sourceLineageTag: [dbo].[silver_dim_merchant]
+
+	column merchant_code
+		dataType: string
+		lineageTag: cd3fec1d-be5b-486c-b6b7-ee7ad0830351
+		sourceLineageTag: merchant_code
+		summarizeBy: none
+		sourceColumn: merchant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_name
+		dataType: string
+		lineageTag: 99849766-310a-4102-bf98-2b44156119db
+		sourceLineageTag: merchant_name
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_processor
+		dataType: string
+		lineageTag: 9e00b302-c01b-440a-9680-4e6a75f7209f
+		sourceLineageTag: payment_processor
+		summarizeBy: none
+		sourceColumn: payment_processor
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae1ca5e8-d6c6-4133-9bde-ad06bc4c529a
+		sourceLineageTag: created_at
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f18e43ca-fcac-4253-baa7-f013aaa346d7
+		sourceLineageTag: updated_at
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_dim_merchant = entity
+		mode: directLake
+		source
+			entityName: silver_dim_merchant
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

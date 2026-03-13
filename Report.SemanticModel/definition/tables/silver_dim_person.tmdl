@@ -1,0 +1,57 @@
+table silver_dim_person
+	lineageTag: 5eb45e46-842e-4848-a724-7a4afbd4471d
+	sourceLineageTag: [dbo].[silver_dim_person]
+
+	column person_id
+		dataType: string
+		lineageTag: 6e628e87-2a11-4ed4-b3aa-dc6ee17ee702
+		sourceLineageTag: person_id
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 773fb316-1c3b-4449-9a43-2c833f0df04c
+		sourceLineageTag: profile_id
+		summarizeBy: sum
+		sourceColumn: profile_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column email_norm
+		dataType: string
+		lineageTag: 15ecf582-9528-482a-8b9f-70af13e099b4
+		sourceLineageTag: email_norm
+		summarizeBy: none
+		sourceColumn: email_norm
+
+		annotation SummarizationSetBy = Automatic
+
+	column family_name
+		dataType: string
+		lineageTag: 0aa63ce8-bb7f-46e0-80c1-e39ca48ca9cf
+		sourceLineageTag: family_name
+		summarizeBy: none
+		sourceColumn: family_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column given_name
+		dataType: string
+		lineageTag: 46f237f1-8cb5-404c-a3ab-371425f4eb7e
+		sourceLineageTag: given_name
+		summarizeBy: none
+		sourceColumn: given_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_dim_person = entity
+		mode: directLake
+		source
+			entityName: silver_dim_person
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

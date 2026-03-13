@@ -1,0 +1,117 @@
+table silver_fact_topup
+	lineageTag: 8553a2c7-bde3-472e-8d97-bf1e0e874d07
+	sourceLineageTag: [dbo].[silver_fact_topup]
+
+	column topup_id
+		dataType: string
+		lineageTag: 2541db8e-c556-4716-aa72-92496bacfffe
+		sourceLineageTag: topup_id
+		summarizeBy: none
+		sourceColumn: topup_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c31acf7-7489-47ea-b995-dca4447edda1
+		sourceLineageTag: card_id
+		summarizeBy: sum
+		sourceColumn: card_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column person_id
+		dataType: string
+		lineageTag: 76536fab-ba0f-450e-ac90-849d9b527978
+		sourceLineageTag: person_id
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 22d86e89-db35-4232-afba-f265b5d79dc0
+		sourceLineageTag: profile_id
+		summarizeBy: sum
+		sourceColumn: profile_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_code
+		dataType: string
+		lineageTag: c472f82c-9fab-40ed-a532-04c25f29fc78
+		sourceLineageTag: merchant_code
+		summarizeBy: none
+		sourceColumn: merchant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_name
+		dataType: string
+		lineageTag: 6dd90bf8-52bc-4d60-8ac0-3a570e7005dc
+		sourceLineageTag: merchant_name
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_processor
+		dataType: string
+		lineageTag: 31dc7d2e-9097-4d7b-8ae7-b249bf8b7d3d
+		sourceLineageTag: payment_processor
+		summarizeBy: none
+		sourceColumn: payment_processor
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_cents
+		dataType: int64
+		formatString: 0
+		lineageTag: f024ac6f-e275-4434-8792-1983f81dc2e8
+		sourceLineageTag: amount_cents
+		summarizeBy: sum
+		sourceColumn: amount_cents
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_dollars
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 981ce1ad-4960-4513-9af0-7963be3cb323
+		sourceLineageTag: amount_dollars
+		summarizeBy: sum
+		sourceColumn: amount_dollars
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column client_id
+		dataType: string
+		lineageTag: d24fa5d5-1bc1-40a9-a8cd-ab0ca06beb48
+		sourceLineageTag: client_id
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c799c7d-8d70-4dc5-8558-9d570109282c
+		sourceLineageTag: created_at
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_fact_topup = entity
+		mode: directLake
+		source
+			entityName: silver_fact_topup
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

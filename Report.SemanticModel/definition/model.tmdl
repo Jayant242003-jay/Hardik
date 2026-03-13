@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DirectLake - silver"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb"]
+
+ref table silver_dim_credential
+ref table silver_fact_topup
+ref table silver_bridge_person_card
+ref table silver_fact_spend
+ref table silver_dim_person
+ref table silver_dim_merchant
+ref table silver_dim_card
+

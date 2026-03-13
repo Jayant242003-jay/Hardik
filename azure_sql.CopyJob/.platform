@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "azure_sql"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "35adec74-1f77-b40d-42c6-bdc3d892e703"
+  }
+}

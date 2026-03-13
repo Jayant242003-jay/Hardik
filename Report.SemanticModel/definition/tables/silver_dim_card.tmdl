@@ -1,0 +1,105 @@
+table silver_dim_card
+	lineageTag: 4a21029b-f7bc-4fc5-836c-9adb959d979a
+	sourceLineageTag: [dbo].[silver_dim_card]
+
+	column merchant_code
+		dataType: string
+		lineageTag: be998c13-7f6e-43d6-989d-59082b3ab678
+		sourceLineageTag: merchant_code
+		summarizeBy: none
+		sourceColumn: merchant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b271ce05-2fdd-4501-bef9-de49b1e4f209
+		sourceLineageTag: card_id
+		summarizeBy: sum
+		sourceColumn: card_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column card_number
+		dataType: string
+		lineageTag: 1094f5f2-c7bc-47ac-ba5c-c39a9bd5b439
+		sourceLineageTag: card_number
+		summarizeBy: none
+		sourceColumn: card_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 9d68b0bd-ccd8-4ea9-a22c-811794ae670d
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 048f7967-4995-46ca-98cd-96e0342f7727
+		sourceLineageTag: type
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_activated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5cb21ca1-69a0-4fed-82fb-bc9751fdcd67
+		sourceLineageTag: is_activated
+		summarizeBy: none
+		sourceColumn: is_activated
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 59faed21-069a-4d03-a8e2-a6fcd2ded5f6
+		sourceLineageTag: created_at
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 05127d47-e1fa-4038-8119-d93f7a23f917
+		sourceLineageTag: updated_at
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column merchant_name
+		dataType: string
+		lineageTag: 13ceb20c-5a85-479d-a26f-5aebfd1b2268
+		sourceLineageTag: merchant_name
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_processor
+		dataType: string
+		lineageTag: 61a88eed-f277-4b26-9559-1c52e7b40257
+		sourceLineageTag: payment_processor
+		summarizeBy: none
+		sourceColumn: payment_processor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_dim_card = entity
+		mode: directLake
+		source
+			entityName: silver_dim_card
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

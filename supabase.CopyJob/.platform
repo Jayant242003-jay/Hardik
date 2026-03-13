@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "supabase"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5d04af3c-3efc-9fdb-44ae-b077d45d8edf"
+  }
+}

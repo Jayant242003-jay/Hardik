@@ -1,0 +1,86 @@
+table silver_fact_spend
+	lineageTag: 8d7cb386-48e6-429c-b34c-90b606ec7061
+	sourceLineageTag: [dbo].[silver_fact_spend]
+
+	column txn_id
+		dataType: string
+		lineageTag: 6469149d-668c-4964-aa7a-bccd81b2a75a
+		sourceLineageTag: txn_id
+		summarizeBy: none
+		sourceColumn: txn_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column person_id
+		dataType: string
+		lineageTag: 3f4f61c1-37ea-44d0-b2cf-87d566145b90
+		sourceLineageTag: person_id
+		summarizeBy: none
+		sourceColumn: person_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8615b300-4544-44ac-b5df-4a696bbf3ffb
+		sourceLineageTag: profile_id
+		summarizeBy: sum
+		sourceColumn: profile_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: int64
+		formatString: 0
+		lineageTag: f5216ecb-7a3a-4c06-b604-b3f71371d757
+		sourceLineageTag: amount
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 209ba515-87d3-4333-8e36-d1f356994ee8
+		sourceLineageTag: txn_date
+		summarizeBy: none
+		sourceColumn: txn_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column tag_no
+		dataType: string
+		lineageTag: f57493e6-37ac-4bd3-847a-62c3b66646bd
+		sourceLineageTag: tag_no
+		summarizeBy: none
+		sourceColumn: tag_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_raw
+		dataType: string
+		lineageTag: 8d0acee0-fbce-47ca-b367-c3fb0bcdc1db
+		sourceLineageTag: receipt_raw
+		summarizeBy: none
+		sourceColumn: receipt_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenant_key
+		dataType: string
+		lineageTag: 6c7ce9d6-64a4-4df7-8fda-f1d4dd51eab1
+		sourceLineageTag: tenant_key
+		summarizeBy: none
+		sourceColumn: tenant_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition silver_fact_spend = entity
+		mode: directLake
+		source
+			entityName: silver_fact_spend
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver'
+

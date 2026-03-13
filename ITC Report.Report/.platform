@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ITC Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dcfa95de-f75c-b9a7-41df-d8c301177b3d"
+  }
+}
